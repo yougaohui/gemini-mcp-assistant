@@ -1,0 +1,10 @@
+{
+  "name": "mcp-superassistant-local",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@srbhptl39/mcp-superassistant-proxy": "^0.1.9",
+    "@wonderwhy-er/desktop-commander": "^0.3.4",
+    "chrome-devtools-mcp": "^1.14.0"
+  }
+}
