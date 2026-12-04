@@ -80,8 +80,7 @@ $configObj = [ordered]@{
             command = "node"
             args = @(
                 $cdEntry,
-                "--browserUrl",
-                "http://127.0.0.1:9222",
+                "--autoConnect",
                 "--allow-unrestricted-paths",
                 "--no-usage-statistics",
                 "--no-performance-crux"
@@ -137,7 +136,7 @@ Write-Host ""
 Write-Host "=== Setup complete! ==="
 Write-Host "Proxy is running on http://localhost:3006/sse"
 Write-Host "Remaining manual browser steps (once per PC):"
-Write-Host "  1. Quit all Chrome windows, then launch the desktop shortcut 'Chrome (MCP Debug)'. It opens only the last-used profile on port 9222."
+Write-Host "  1. Open chrome://inspect/#remote-debugging in Chrome and enable remote debugging (click Allow on first connection)."
 Write-Host "  2. Open chrome://extensions/ -> Enable Developer Mode -> Load unpacked -> Ctrl+V ($extPath)."
 Write-Host "  3. On gemini.google.com, disable built-in 'Browser (5/5)' in MCP SuperAssistant sidebar."
 Write-Host "  4. If using a new Google account, paste gemini_gem_instructions.md into https://gemini.google.com/customize/skills"
