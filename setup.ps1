@@ -80,7 +80,8 @@ $configObj = [ordered]@{
             command = "node"
             args = @(
                 $cdEntry,
-                "--autoConnect",
+                "--browserUrl",
+                "http://127.0.0.1:9222",
                 "--allow-unrestricted-paths",
                 "--no-usage-statistics",
                 "--no-performance-crux"
@@ -110,9 +111,10 @@ if ($chromeExe) {
     $shortcutPath = Join-Path $desktopDir "Chrome (MCP Debug).lnk"
     $wsh = New-Object -ComObject WScript.Shell
     $sc = $wsh.CreateShortcut($shortcutPath)
-    $sc.TargetPath = $chromeExe
-    $sc.Arguments = "--remote-debugging-port=9222"
-    $sc.WorkingDirectory = Split-Path $chromeExe -Parent
+    $debugScript = Join-Path $baseDir "start_chrome_debug.ps1"
+    $sc.TargetPath = "powershell.exe"
+    $sc.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$debugScript`""
+    $sc.WorkingDirectory = $baseDir
     $sc.Save()
     Write-Host "- Desktop shortcut created: $shortcutPath"
 } else {
@@ -135,7 +137,7 @@ Write-Host ""
 Write-Host "=== Setup complete! ==="
 Write-Host "Proxy is running on http://localhost:3006/sse"
 Write-Host "Remaining manual browser steps (once per PC):"
-Write-Host "  1. Launch Chrome via Desktop shortcut 'Chrome (MCP Debug)' (or enable remote debugging on port 9222)."
+Write-Host "  1. Quit all Chrome windows, then launch the desktop shortcut 'Chrome (MCP Debug)'. It opens only the last-used profile on port 9222."
 Write-Host "  2. Open chrome://extensions/ -> Enable Developer Mode -> Load unpacked -> Ctrl+V ($extPath)."
 Write-Host "  3. On gemini.google.com, disable built-in 'Browser (5/5)' in MCP SuperAssistant sidebar."
 Write-Host "  4. If using a new Google account, paste gemini_gem_instructions.md into https://gemini.google.com/customize/skills"

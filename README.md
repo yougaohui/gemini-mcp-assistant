@@ -22,12 +22,12 @@ git clone https://github.com/yougaohui/gemini-mcp-assistant.git
 1. 检查并自动补装缺失的 **Node.js LTS**（通过 `winget`）与 **uv / `windows-mcp`**；
 2. 执行 `npm install` 安装代理及 MCP 依赖；
 3. 按新电脑实际路径生成本机 `config.json`（已加入 `.gitignore`）；
-4. 在桌面创建 `Chrome (MCP Debug)` 快捷方式（自动带 `--remote-debugging-port=9222`）；
+4. 在桌面创建 `Chrome (MCP Debug)` 快捷方式（只打开上次使用的 Chrome 配置，并带 `--remote-debugging-port=9222`；`chrome-devtools` 只连接 `127.0.0.1:9222`，连不上不会另开浏览器）；
 5. 静默启动 `http://localhost:3006/sse` 本地代理；
 6. 将 `extension-patched` 路径复制到剪贴板。
 
 ### 2. 浏览器收尾（每台电脑一次）
-1. 用桌面新建的 **`Chrome (MCP Debug)`** 快捷方式启动 Chrome（确保关闭旧 Chrome 进程后重启，或在 `chrome://inspect/#remote-debugging` 开启远程调试）。
+1. 先完全退出所有 Chrome 窗口，再用桌面 **`Chrome (MCP Debug)`** 快捷方式启动。它只打开上次使用的配置并监听 `9222`。Chrome 已经开着时不要再另开一个窗口，否则工具会连到别的 Google 账号。
 2. 地址栏打开 `chrome://extensions/`：
    - 打开右上角 **开发者模式**；
    - 如已安装商店版 `MCP SuperAssistant`，先关闭或移除；
