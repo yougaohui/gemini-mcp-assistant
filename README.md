@@ -11,6 +11,7 @@
 - `start_mcp_proxy_hidden.vbs` / `run_proxy_daemon.ps1`：后台静默启动 `localhost:3006/sse` 代理。
 - `start_mcp_proxy.bat` / `stop_mcp_proxy.bat`：前台启动 / 停止 3006 代理。
 - `gemini_gem_instructions.md`：粘贴到 Gemini 技能（Skill / Gem）的系统指令。
+- `docs/`：按主题拆分的避坑与实战经验库（`docs/index.md` 为总索引；私有笔记可放 `docs/local/`，已加入 `.gitignore`）。
 
 ## 新电脑部署步骤
 

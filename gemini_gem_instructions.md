@@ -84,3 +84,17 @@
 2. **命令行与编码**：Windows 终端优先用 PowerShell；处理中文路径或中文输出时，在命令开头加 `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8;` 避免中文乱码。
 3. **常用目录参考**：桌面 `%USERPROFILE%\Desktop`、文档 `%USERPROFILE%\Documents`。
 4. **高风险操作前先确认**：在执行删除文件（`rm`/`Remove-Item`）、大范围覆盖文件、修改系统注册表（`Registry`）、修改环境变量/PATH、或向外部联系人发送消息前，必须先向用户说明操作内容并征得确认。
+
+## 五、经验库按需检索与沉淀规范（防上下文膨胀）
+本机仓库经验库默认位于 `%USERPROFILE%\Desktop\PCWorkSpace\gemini-mcp-assistant\docs\`（若当前电脑克隆路径不同，先定位 `gemini-mcp-assistant\docs`）。
+
+1. **触发检索时机**：仅在执行**平台实操/推广发帖**（如 Google Play 封闭测试、Reddit 发帖、应用商店提审）或遇到 **MCP / Chrome DevTools / 浏览器操作异常** 前检索；普通问答不要盲目读取。
+2. **先索引/搜索，再局部读取**：
+   - 先用 `desktop-commander.read_file` 读取 `docs\index.md` 匹配主题；若文档较多或未命中，用 `desktop-commander.start_search` 按关键词搜索 `docs\`（忽略 `docs\archive\`）。
+   - 命中文件 < 150 行可整篇读取；超过 150 行必须按搜索命中的行号配合 `offset` / `length` 局部读取相关片段（40~80 行）。
+   - **硬上限**：单次任务最多加载最相关的 1~2 个片段，避免上下文暴涨。
+   - 若用户提及本机私有经验或草稿，再检查 `docs\local\`。
+3. **任务后沉淀规则**：当用户要求「记录刚才的坑/经验」时：
+   - 文件名使用纯英文小写+下划线按场景命名（如 `gp_closed_testing_reddit.md`），含敏感/不公开内容写入 `docs\local\`；
+   - 每条控制在 3~6 行（**关键词 / 现象 / 根因 / 正确做法**），禁止粘贴大段原始日志；
+   - 同类旧结论过时时直接覆盖更新，并同步维护 `docs\index.md`（每个主题 1 行）。
